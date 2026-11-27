@@ -42,8 +42,11 @@ export async function uploadAttachment(id, file) {
   return res.json();
 }
 
-// The PDF is streamed back by the API (the bucket stays private).
-export const attachmentUrl = async (id) => `${await base()}/api/notes/${id}/attachment`;
+// The API's base address, read once from config.json ('' = same origin).
+export const apiBase = () => base();
+
+// The PDF is streamed back by the API: links point at the API, never at the bucket.
+export const attachmentHref = (apiBaseUrl, id) => `${apiBaseUrl}/api/notes/${id}/attachment`;
 
 // Who serves the static files. The VM startup script writes it into config.json;
 // on the bucket (final stage) there is no instance, just Cloud Storage itself.
